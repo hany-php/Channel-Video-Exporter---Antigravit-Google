@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Channel Video Exporter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-brands fa-youtube"></i>
+                <h1>Channel Video Exporter</h1>
+            </div>
+            <button id="settings-btn" class="icon-btn" title="Settings">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </header>
+
+        <main>
+            <section id="setup-section" class="card">
+                <div class="input-group">
+                    <label for="channel-input">Channel URL or ID</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-link"></i>
+                        <input type="text" id="channel-input" placeholder="https://www.youtube.com/@ChannelName">
+                        <button id="fetch-btn" class="primary-btn">
+                            <span>Fetch Videos</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Modal -->
+            <div id="settings-modal" class="modal hidden">
+                <div class="modal-content card">
+                    <div class="modal-header">
+                        <h2>Settings</h2>
+                        <button id="close-settings" class="icon-btn"><i class="fa-solid fa-times"></i></button>
+                    </div>
+                    <div class="input-group">
+                        <label for="api-key">YouTube Data API Key</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-key"></i>
+                            <input type="password" id="api-key" placeholder="Paste your API key here">
+                            <button id="toggle-key-visibility" class="icon-btn-small">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <p class="hint">Your key is stored locally in your browser.</p>
+                    </div>
+                    <button id="save-settings" class="primary-btn full-width">Save Settings</button>
+                </div>
+            </div>
+
+            <section id="results-section" class="hidden">
+                <div class="results-header">
+                    <div class="channel-info">
+                        <img id="channel-avatar" src="" alt="Channel Avatar">
+                        <div>
+                            <h2 id="channel-title">Channel Name</h2>
+                            <p id="video-count-display">0 videos found</p>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <div class="search-wrapper">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="search-filter" placeholder="Filter videos...">
+                        </div>
+                        <button id="export-btn" class="secondary-btn" disabled>
+                            <i class="fa-solid fa-download"></i>
+                            <span>Export Selected (<span id="selected-count">0</span>)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="selection-controls">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="select-all">
+                        <span class="checkmark"></span>
+                        <span>Select All</span>
+                    </label>
+                </div>
+
+                <div id="video-grid" class="video-grid">
+                    <!-- Video cards will be injected here -->
+                </div>
+
+                <div id="loading-indicator" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Loading more videos...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
